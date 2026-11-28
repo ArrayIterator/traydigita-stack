@@ -18,7 +18,6 @@ use function is_string;
 use function trailingslashit;
 use function wp_get_theme;
 use function wp_parse_url;
-use const PHP_URL_HOST;
 
 /**
  * @property-read string $hostname
@@ -283,7 +282,7 @@ class Site
         if ($force || empty($this->hostname)) {
             $url = $this->getSiteUrl($force);
             $parsed = wp_parse_url($url);
-            $this->hostname = $parsed[PHP_URL_HOST] ?? '';
+            $this->hostname = $parsed['host'] ?? '';
         }
         return $this->hostname;
     }
